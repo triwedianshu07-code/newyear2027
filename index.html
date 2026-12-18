@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanatan Dharm - Happy Christmas & New Year 2027</title>
+<style>
+  :root {
+    --bg: #120c08;
+    --card: #1f140d;
+    --accent: #ff7b00;
+    --accent-hover: #ff9d3b;
+    --gold: #ffd166;
+    --text: #fff3e6;
+    --muted: #b89f8d;
+    --border: #3d281a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding: 16px; max-width: 1050px; margin: auto; }
+
+  /* God Header Banner */
+  header.god-header {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid var(--accent);
+    margin-bottom: 18px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7);
+    background: #170e08;
+  }
+  header.god-header img {
+    width: 100%;
+    max-height: 360px;
+    object-fit: cover;
+    display: block;
+  }
+  .header-overlay {
+    position: absolute;
+    inset: auto 0 0 0;
+    background: linear-gradient(transparent, rgba(18, 12, 8, 0.92));
+    padding: 20px 14px 12px;
+    text-align: center;
+  }
+  .header-overlay h1 {
+    color: var(--gold);
+    font-size: 1.7rem;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+  }
+  .header-overlay p {
+    color: var(--text);
+    font-size: 0.92rem;
+    margin-top: 4px;
+  }
+
+  /* Festive Side-by-Side Section (Video + 2027 Calendar) */
+  .festive-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+    align-items: stretch;
+  }
+  @media (max-width: 720px) {
+    .festive-grid {
+      grid-template-columns: 1fr;
+    }
+    .pointer-right {
+      display: none;
+    }
+  }
+
+  .festive-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.5);
+  }
+  .festive-card.highlight {
+    border-color: var(--gold);
+  }
+  .wish-banner {
+    background: linear-gradient(90deg, #7a1c1c, #b52b27, #1d5b3a);
+    color: #fff;
+    text-align: center;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 10px;
+    letter-spacing: 0.3px;
+  }
+  .pointer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 0.8rem;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .pointer-badge {
+    background: #2e1d10;
+    border: 1px solid var(--gold);
+    padding: 4px 10px;
+    border-radius: 99px;
+    animation: pulse 1.8s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.04); opacity: 0.85; }
+  }
+
+  .media-frame {
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #0d0805;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .media-frame video,
+  .media-frame img {
+    width: 100%;
+    height: 100%;
+    max-height: 440px;
+    object-fit: cover;
+    display: block;
+  }
+  .calendar-caption {
+    text-align: center;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 10px;
+    font-size: 1rem;
+  }
+  .upload-note {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 8px;
+  }
+
+  /* Controls & Audio Player */
+  .controls-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  input[type="text"] {
+    flex: 1; min-width: 180px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); font-size: 0.95rem; outline: none;
+  }
+  input:focus { border-color: var(--accent); }
+  button {
+    padding: 10px 16px; border-radius: 10px; border: none; background: var(--accent); color: #120c08;
+    font-weight: 700; cursor: pointer; transition: 0.2s; font-size: 0.9rem;
+  }
+  button:hover { background: var(--accent-hover); }
+  button.secondary { background: #332014; color: var(--text); border: 1px solid var(--border); }
+  button.secondary:hover { background: #472e1d; }
+
+  .player-box {
+    background: var(--card); border: 1px solid var(--accent); border-radius: 14px; padding: 16px;
+    margin-bottom: 16px; position: sticky; top: 10px; z-index: 10; box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+  }
+  .now-playing { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; flex-wrap: wrap; }
+  .now-title { font-weight: 700; font-size: 1.05rem; color: var(--accent); }
+  .now-status { font-size: 0.85rem; color: var(--muted); }
+  audio { width: 100%; height: 40px; margin-bottom: 10px; }
+  .player-btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+
+  .track-list { display: grid; gap: 8px; }
+  .track-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--card); border: 1px solid var(--border); padding: 12px 14px;
+    border-radius: 10px; transition: 0.15s;
+  }
+  .track-item:hover { border-color: var(--accent); }
+  .track-item.active { background: #2d1b0e; border-color: var(--accent); }
+  .track-info { flex: 1; cursor: pointer; }
+  .track-num { color: var(--accent); font-weight: 700; margin-right: 8px; }
+  .track-url { font-size: 0.78rem; color: var(--muted); margin-top: 2px; word-break: break-all; }
+  .badge { font-size: 0.72rem; padding: 3px 9px; border-radius: 99px; background: #1e4620; color: #a3f7b5; }
+  .btn-group { display: flex; gap: 6px; }
+
+  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); justify-content: center; align-items: center; padding: 16px; z-index: 50; }
+  .modal-content { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; width: 100%; max-width: 460px; }
+  .modal-content h3 { color: var(--accent); margin-bottom: 12px; }
+  .modal-content input { width: 100%; margin-bottom: 12px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+</style>
+</head>
+<body>
+
+<!-- God Header Image -->
+<header class="god-header" id="godHeader">
+  <img src="1000257300.jpg" alt="Sanatan Dharm Gods Header">
+  <div class="header-overlay">
+    <h1>🕉️ Sanatan Dharm</h1>
+    <p>Bhakti, Chalisa, Aarti &amp; New Year 2027 Blessings</p>
+  </div>
+</header>
+
+<!-- Festive Video & 2027 Calendar Section -->
+<section class="festive-grid">
+  <!-- Side Video Greeting Card pointing to God Header & 2027 Calendar -->
+  <div class="festive-card highlight">
+    <div class="wish-banner">
+      🎄 Merry Christmas &amp; Advance Happy New Year 2027 🎉
+    </div>
+    <div class="pointer-row">
+      <a href="#godHeader" style="text-decoration:none; color:inherit;">
+        <span class="pointer-badge">⬆️ God Blessings</span>
+      </a>
+      <a href="#calendar2027" style="text-decoration:none; color:inherit;">
+        <span class="pointer-badge pointer-right">2027 Calendar ➡️</span>
+      </a>
+    </div>
+    <div class="media-frame">
+      <!-- Replace 'wishes2027.mp4' with your video file name if you have an MP4 video -->
+      <video controls autoplay muted loop playsinline poster="1000256929.png">
+        <source src="wishes2027.mp4" type="video/mp4">
+        Your browser does not support HTML video.
+      </video>
+    </div>
+    <p class="upload-note">
+      Folder mein apna greeting video <strong>wishes2027.mp4</strong> naam se rakhein (abhi 2027 preview photo dikh rahi hai).
+    </p>
+  </div>
+
+  <!-- 2027 Calendar Card -->
+  <div class="festive-card highlight" id="calendar2027">
+    <div class="calendar-caption">📅 Happy New Year 2027 Calendar</div>
+    <div class="media-frame">
+      <img src="1000255823.png" alt="Happy New Year 2027 Calendar">
+    </div>
+    <p class="upload-note">Stay Happy • Stay Blessed</p>
+  </div>
+</section>
+
+<!-- Audio Player -->
+<div class="player-box">
+  <div class="now-playing">
+    <div>
+      <div class="now-title" id="nowTitle">Track select karein</div>
+      <div class="now-status" id="nowStatus">Ready</div>
+    </div>
+    <span class="badge" id="countBadge">10 Tracks</span>
+  </div>
+  <audio id="audioPlayer" controls preload="none"></audio>
+  <div class="player-btns">
+    <button class="secondary" onclick="prevTrack()">⏮ Previous</button>
+    <button onclick="togglePlay()">⏯ Play / Pause</button>
+    <button class="secondary" onclick="nextTrack()">Next ⏭</button>
+    <button class="secondary" onclick="toggleMute()">🔇 Mute</button>
+    <button class="secondary" onclick="stopTrack()">⏹ Stop</button>
+  </div>
+</div>
+
+<!-- Search & Add Bar -->
+<div class="controls-bar">
+  <input type="text" id="searchInput" placeholder="Bhajan, chalisa ya aarti search karein..." oninput="renderList()">
+  <button onclick="openAddModal()">+ Add Song</button>
+</div>
+
+<div class="track-list" id="trackList"></div>
+
+<!-- Add / Edit Modal -->
+<div class="modal" id="editModal">
+  <div class="modal-content">
+    <h3 id="editModalTitle">MP3 Update Karein</h3>
+    <input type="text" id="editTitleInput" placeholder="Gaane ka naam">
+    <input type="text" id="editUrlInput" placeholder="https://... ya audio1.mp3">
+    <div class="modal-actions">
+      <button class="secondary" onclick="closeModal()">Cancel</button>
+      <button onclick="saveTrack()">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const defaultTracks = [
+  { title: "हनुमान चालीसा (Remix)", url: "audio1.mp3" },
+  { title: "ॐ श्री लक्ष्मी नारायण मंत्र", url: "audio2.mp3" },
+  { title: "हनुमान चालीसा (Traditional)", url: "audio3.mp3" },
+  { title: "देवी भागवत / माँ कल्याणकारी", url: "audio4.mp3" },
+  { title: "गणेश चालीसा", url: "audio5.mp3" },
+  { title: "आरती संग्रह", url: "audio6.mp3" },
+  { title: "दुर्गा चालीसा", url: "audio7.mp3" },
+  { title: "शिव चालीसा", url: "audio8.mp3" },
+  { title: "लक्ष्मी चालीसा", url: "audio9.mp3" },
+  { title: "संतोषी माता चालीसा", url: "audio10.mp3" }
+];
+
+let tracks = JSON.parse(localStorage.getItem("sanatan_10_tracks_v1") || "null") || defaultTracks;
+let currentIndex = -1;
+let editIndex = -1;
+const audio = document.getElementById("audioPlayer");
+
+function persist() {
+  localStorage.setItem("sanatan_10_tracks_v1", JSON.stringify(tracks));
+}
+
+function renderList() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const list = document.getElementById("trackList");
+  list.innerHTML = "";
+  document.getElementById("countBadge").textContent = `${tracks.length} Tracks`;
+
+  tracks.forEach((t, idx) => {
+    if (q && !t.title.toLowerCase().includes(q) && !String(idx + 1).includes(q)) return;
+    const item = document.createElement("div");
+    item.className = "track-item" + (idx === currentIndex ? " active" : "");
+    item.innerHTML = `
+      <div class="track-info" onclick="playTrack(${idx})">
+        <div><span class="track-num">${idx + 1}.</span>${t.title}</div>
+        <div class="track-url">${t.url}</div>
+      </div>
+      <div class="btn-group">
+        <button class="secondary" onclick="openEdit(${idx})">Edit</button>
+      </div>
+    `;
+    list.appendChild(item);
+  });
+}
+
+function playTrack(idx) {
+  if (!tracks[idx]) return;
+  currentIndex = idx;
+  const t = tracks[idx];
+  document.getElementById("nowTitle").textContent = `${idx + 1}. ${t.title}`;
+  audio.src = t.url;
+  document.getElementById("nowStatus").textContent = "Playing...";
+  audio.play().catch(() => {
+    document.getElementById("nowStatus").textContent = "File nahi mili. '" + t.url + "' folder mein check karein.";
+  });
+  renderList();
+}
+
+function togglePlay() {
+  if (currentIndex === -1) return playTrack(0);
+  if (audio.paused) audio.play(); else audio.pause();
+}
+function stopTrack() { audio.pause(); audio.currentTime = 0; }
+function toggleMute() { audio.muted = !audio.muted; }
+function nextTrack() { if (tracks.length) playTrack((currentIndex + 1) % tracks.length); }
+function prevTrack() { if (tracks.length) playTrack((currentIndex - 1 + tracks.length) % tracks.length); }
+
+function openEdit(idx) {
+  editIndex = idx;
+  document.getElementById("editModalTitle").textContent = "MP3 Update Karein";
+  document.getElementById("editTitleInput").value = tracks[idx].title;
+  document.getElementById("editUrlInput").value = tracks[idx].url;
+  document.getElementById("editModal").style.display = "flex";
+}
+
+function openAddModal() {
+  editIndex = -1;
+  document.getElementById("editModalTitle").textContent = "Naya MP3 Add Karein";
+  document.getElementById("editTitleInput").value = "";
+  document.getElementById("editUrlInput").value = "";
+  document.getElementById("editModal").style.display = "flex";
+}
+
+function closeModal() { document.getElementById("editModal").style.display = "none"; }
+
+function saveTrack() {
+  const title = document.getElementById("editTitleInput").value.trim();
+  const url = document.getElementById("editUrlInput").value.trim();
+  if (!title || !url) return;
+  if (editIndex === -1) {
+    tracks.push({ title, url });
+  } else {
+    tracks[editIndex] = { title, url };
+  }
+  persist();
+  closeModal();
+  renderList();
+}
+
+audio.addEventListener("ended", nextTrack);
+renderList();
+</script>
+</body>
+</html>
